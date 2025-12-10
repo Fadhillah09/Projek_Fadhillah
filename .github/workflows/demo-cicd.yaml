@@ -1,0 +1,32 @@
+name: Demo CI/CD
+
+# Kondisi: workflow akan dijalankan setiap ada push ke branch main
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  demo-deploy:
+    # Menjalankan job menggunakan self-hosted runner (lokal)
+    runs-on: self-hosted
+
+    steps:
+      # 1. Ambil kode terbaru dari repository
+      - name: 1. Ambil perubahan kode
+        uses: actions/checkout@v3
+
+      # 2. Simulasi proses install dependency
+      - name: 2. Simulasi Install Dependency
+        run: echo "Sedang menginstall library yang dibutuhkan..."
+
+      # 3. Membuat file surat otomatis
+      - name: 3. Membuat surat
+        run: |
+          echo "Halo! Aku Liz dari Lumiere." > surat_dari_liz.txt
+          echo "Aku bikin surat ini otomatis lho." >> surat_dari_liz.txt
+          echo "Dibikinnya pas tanggal %DATE% jam %TIME%" >> surat_dari_liz.txt
+        shell: cmd
+
+      # 4. Job selesai
+      - name: 4. Selesai
+        run: echo "Deployment Berhasil!"
